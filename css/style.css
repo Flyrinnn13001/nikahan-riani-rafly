@@ -1,0 +1,2695 @@
+/* ==========================================================================
+   KATSUDOTO JOGLO KAYON — LUXURY JAVANESE DIGITAL WEDDING INVITATION
+   Palette:
+     - Ivory Cream Background : #FAF6EC
+     - Primary Maroon/Burgundy: #7E2233
+     - Secondary Antique Gold : #B08D3E
+     - Warm Wood / Text Dark  : #4A3228
+   Mobile-first max-width: 480px centered on desktop
+   ========================================================================== */
+
+:root {
+  --bg-ivory: #FAF6EC;
+  --bg-ivory-deep: #F3EBDA;
+  --maroon: #7E2233;
+  --maroon-dark: #5D1623;
+  --maroon-soft: #983246;
+  --gold: #B08D3E;
+  --gold-light: #D4B56A;
+  --gold-khaki: #B59753;
+  --wood-brown: #6E4A35;
+  --text-main: #4A332A;
+  --text-muted: #765B4E;
+
+  --font-script: 'Great Vibes', 'Alex Brush', cursive;
+  --font-script-alt: 'Alex Brush', 'Great Vibes', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Lora', 'Cormorant Garamond', Georgia, serif;
+
+  /* Seamless Very Subtle Javanese Kawung Geometric Motif on #FAF6EC */
+  --kawung-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23B08D3E' stroke-width='0.75' stroke-opacity='0.11'%3E%3Cpath d='M32 0 C42 12 42 20 32 32 C22 20 22 12 32 0 Z'/%3E%3Cpath d='M32 64 C42 52 42 44 32 32 C22 44 22 52 32 64 Z'/%3E%3Cpath d='M0 32 C12 22 20 22 32 32 C20 42 12 42 0 32 Z'/%3E%3Cpath d='M64 32 C52 22 44 22 32 32 C44 42 52 42 64 32 Z'/%3E%3Ccircle cx='32' cy='16' r='1.1' fill='%23B08D3E' fill-opacity='0.10'/%3E%3Ccircle cx='32' cy='48' r='1.1' fill='%23B08D3E' fill-opacity='0.10'/%3E%3Ccircle cx='16' cy='32' r='1.1' fill='%23B08D3E' fill-opacity='0.10'/%3E%3Ccircle cx='48' cy='32' r='1.1' fill='%23B08D3E' fill-opacity='0.10'/%3E%3C/g%3E%3C/svg%3E");
+
+  /* Songket Diamond (Belah Ketupat) Cream-Brown Woven Ribbon */
+  --songket-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22' viewBox='0 0 36 22'%3E%3Crect width='36' height='22' fill='%23EFE4CE'/%3E%3Cline x1='0' y1='1.5' x2='36' y2='1.5' stroke='%239C7A42' stroke-width='1'/%3E%3Cline x1='0' y1='20.5' x2='36' y2='20.5' stroke='%239C7A42' stroke-width='1'/%3E%3Cpath d='M18 3.5 L31 11 L18 18.5 L5 11 Z' fill='%23DFCFAF' stroke='%238D673A' stroke-width='1.1'/%3E%3Cpath d='M18 6.8 L25 11 L18 15.2 L11 11 Z' fill='none' stroke='%237E2233' stroke-width='0.8' stroke-opacity='0.55'/%3E%3Ccircle cx='18' cy='11' r='1.6' fill='%238D673A'/%3E%3Ccircle cx='0' cy='11' r='1.4' fill='%23B08D3E'/%3E%3Ccircle cx='36' cy='11' r='1.4' fill='%23B08D3E'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: #2B171B;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background: radial-gradient(circle at 50% 25%, #47242C 0%, #241115 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Lock scroll until Sampul "Click here !" is pressed */
+body.cover-locked {
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   MOBILE-FIRST CONTAINER (MAX 480PX, CENTERED ON DESKTOP)
+   ========================================================================== */
+.invitation-shell {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--bg-ivory);
+  background-image: var(--kawung-pattern);
+  background-repeat: repeat;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   COMMON TYPOGRAPHY, BUTTONS & RIBBONS
+   ========================================================================== */
+.songket-ribbon {
+  width: 100%;
+  height: 22px;
+  background-image: var(--songket-pattern);
+  background-repeat: repeat-x;
+  background-position: center;
+  box-shadow: 0 2px 6px rgba(110, 74, 53, 0.08);
+  position: relative;
+  z-index: 4;
+}
+
+.songket-ribbon.subtle {
+  opacity: 0.78;
+}
+
+.sec-title-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.35rem, 9.5vw, 3rem);
+  color: var(--maroon);
+  line-height: 1.18;
+  text-align: center;
+  letter-spacing: 0.3px;
+}
+
+.eyebrow-en {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--wood-brown);
+  text-align: center;
+}
+
+/* Maroon Pill Button */
+.btn-pill-maroon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(180deg, var(--maroon-soft) 0%, var(--maroon) 55%, var(--maroon-dark) 100%);
+  color: var(--bg-ivory);
+  border: 1px solid rgba(212, 181, 106, 0.55);
+  border-radius: 999px;
+  padding: 10px 26px;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(126, 34, 51, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-pill-maroon:hover,
+.btn-pill-maroon:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(126, 34, 51, 0.38);
+  filter: brightness(1.06);
+}
+
+.btn-pill-maroon:active {
+  transform: translateY(0);
+}
+
+/* Cream Pill Button (for Live Streaming Maroon Box) */
+.btn-pill-cream {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--bg-ivory);
+  color: var(--maroon);
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  padding: 9px 28px;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.btn-pill-cream:hover {
+  transform: translateY(-2px);
+  background: #FFFDF8;
+}
+
+.inv-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sec-content {
+  position: relative;
+  z-index: 5;
+  padding: 36px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.orn-top-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+  position: relative;
+  z-index: 4;
+}
+
+.flourish-gold {
+  width: 190px;
+  height: 38px;
+}
+
+.flourish-gold.large {
+  width: 235px;
+  height: 46px;
+}
+
+/* ==========================================================================
+   HUMMINGBIRD (BURUNG KOLIBRI) FLIGHT & FLUTTER ANIMATIONS
+   ========================================================================== */
+.kolibri-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  overflow: hidden;
+}
+
+.kolibri-bird {
+  position: absolute;
+  width: 44px;
+  height: 39px;
+  filter: drop-shadow(0 2px 4px rgba(74, 51, 42, 0.12));
+}
+
+.kolibri-wing-front {
+  transform-origin: 45px 40px;
+  animation: kolibriFlutterFront 0.16s ease-in-out infinite alternate;
+}
+
+.kolibri-wing-back {
+  transform-origin: 42px 38px;
+  animation: kolibriFlutterBack 0.16s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes kolibriFlutterFront {
+  0% { transform: rotate(-18deg) scaleY(1); }
+  100% { transform: rotate(28deg) scaleY(0.58); }
+}
+
+@keyframes kolibriFlutterBack {
+  0% { transform: rotate(-12deg) scaleY(0.95); }
+  100% { transform: rotate(22deg) scaleY(0.62); }
+}
+
+.kolibri-bird.flight-a {
+  top: 15%;
+  left: -52px;
+  animation: flyAcrossRight 13s cubic-bezier(0.38, 0.12, 0.62, 0.88) infinite;
+}
+
+.kolibri-bird.flight-b {
+  top: 34%;
+  right: -52px;
+  width: 36px;
+  height: 32px;
+  animation: flyAcrossLeft 16s cubic-bezier(0.38, 0.12, 0.62, 0.88) 3.5s infinite;
+}
+
+.kolibri-bird.flight-c {
+  top: 22%;
+  left: -50px;
+  width: 40px;
+  height: 36px;
+  animation: flyAcrossRightDip 14.5s ease-in-out 1.2s infinite;
+}
+
+.kolibri-bird.flight-d {
+  top: 46%;
+  right: -50px;
+  width: 35px;
+  height: 31px;
+  animation: flyAcrossLeft 17s ease-in-out 5s infinite;
+}
+
+@keyframes flyAcrossRight {
+  0% { transform: translate3d(0, 14px, 0) rotate(-6deg) scale(0.88); opacity: 0; }
+  8% { opacity: 0.95; }
+  35% { transform: translate3d(190px, -18px, 0) rotate(4deg) scale(1); }
+  65% { transform: translate3d(350px, 8px, 0) rotate(-5deg) scale(0.95); }
+  92% { opacity: 0.92; }
+  100% { transform: translate3d(560px, -22px, 0) rotate(-8deg) scale(0.86); opacity: 0; }
+}
+
+@keyframes flyAcrossRightDip {
+  0% { transform: translate3d(0, -10px, 0) rotate(5deg) scale(0.9); opacity: 0; }
+  10% { opacity: 0.92; }
+  45% { transform: translate3d(240px, 24px, 0) rotate(-6deg) scale(1); }
+  90% { opacity: 0.9; }
+  100% { transform: translate3d(560px, -14px, 0) rotate(-4deg) scale(0.88); opacity: 0; }
+}
+
+@keyframes flyAcrossLeft {
+  0% { transform: translate3d(0, 8px, 0) scaleX(-1) rotate(-5deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  50% { transform: translate3d(-260px, -20px, 0) scaleX(-1) rotate(5deg); }
+  90% { opacity: 0.88; }
+  100% { transform: translate3d(-560px, 10px, 0) scaleX(-1) rotate(-6deg); opacity: 0; }
+}
+
+/* Gentle Tassel Pendulum Sway */
+.svg-tassel {
+  transform-origin: center 44px;
+  animation: tasselSway 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes tasselSway {
+  0% { transform: rotate(-2.2deg); }
+  100% { transform: rotate(2.2deg); }
+}
+
+/* ==========================================================================
+   1. SAMPUL (COVER GATE — FULL SCREEN, LOCKED BEFORE CLICK)
+   ========================================================================== */
+.cover-gate {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 100;
+  background-color: var(--bg-ivory);
+  background-image: var(--kawung-pattern);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 1.05s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.95s ease, visibility 1.05s;
+}
+
+.cover-gate.is-opened {
+  transform: translateX(-50%) translateY(-104%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Misty High Mountain & Candi Watercolor Backdrop */
+.cover-sky-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/illustrations/misty-mountain-candi.jpg");
+  background-size: cover;
+  background-position: center 42%;
+  opacity: 0.56;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Soft Drifting Clouds */
+.soft-cloud {
+  position: absolute;
+  width: 240px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.72), rgba(250, 246, 236, 0));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.soft-cloud.cloud-1 {
+  top: 12%;
+  left: -40px;
+  animation: cloudFloat 18s ease-in-out infinite alternate;
+}
+
+.soft-cloud.cloud-2 {
+  top: 24%;
+  right: -50px;
+  animation: cloudFloat 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes cloudFloat {
+  0% { transform: translateX(-16px); }
+  100% { transform: translateX(26px); }
+}
+
+/* Lush Magenta Trees & Palm Leaves on Cover Sides */
+.cover-tree {
+  position: absolute;
+  top: 16%;
+  width: 48%;
+  max-width: 220px;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(74, 51, 42, 0.08));
+}
+
+.cover-tree-left {
+  left: -18px;
+  transform-origin: left center;
+  animation: coverTreeGrowLeft 1.3s cubic-bezier(0.22, 1, 0.36, 1) both, gentleBreezeLeft 6s ease-in-out 1.3s infinite alternate;
+}
+
+.cover-tree-right {
+  right: -18px;
+  transform-origin: right center;
+  animation: coverTreeGrowRight 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both, gentleBreezeRight 6.4s ease-in-out 1.4s infinite alternate;
+}
+
+@keyframes coverTreeGrowLeft {
+  0% { opacity: 0; transform: translateX(-42px) scale(0.72) rotate(-8deg); }
+  100% { opacity: 1; transform: translateX(0) scale(1) rotate(0deg); }
+}
+
+@keyframes coverTreeGrowRight {
+  0% { opacity: 0; transform: scaleX(-1) translateX(-42px) scale(0.72) rotate(-8deg); }
+  100% { opacity: 1; transform: scaleX(-1) translateX(0) scale(1) rotate(0deg); }
+}
+
+@keyframes gentleBreezeLeft {
+  0% { transform: rotate(0deg) translateY(0); }
+  100% { transform: rotate(1.8deg) translateY(3px); }
+}
+
+@keyframes gentleBreezeRight {
+  0% { transform: scaleX(-1) rotate(0deg) translateY(0); }
+  100% { transform: scaleX(-1) rotate(1.8deg) translateY(3px); }
+}
+
+.cover-inner {
+  position: relative;
+  z-index: 6;
+  height: 100%;
+  padding: clamp(16px, 3.2vh, 30px) 20px clamp(18px, 3.6vh, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+/* Cover Top: Monogram + Riani & Rafly */
+.cover-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: coverDropIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.monogram-gold {
+  width: 90px;
+  height: 78px;
+  filter: drop-shadow(0 2px 6px rgba(176, 141, 62, 0.22));
+}
+
+.cover-monogram {
+  width: clamp(74px, 11vh, 96px);
+  height: auto;
+  aspect-ratio: 220 / 190;
+  margin-bottom: 2px;
+}
+
+.cover-couple-names {
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: var(--maroon);
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  font-size: clamp(2.35rem, 6.2vh, 3.1rem);
+  line-height: 1.08;
+  text-shadow: 0 2px 10px rgba(250, 246, 236, 0.92);
+}
+
+.cover-couple-names .amp-line {
+  font-family: var(--font-script-alt);
+  font-size: 0.76em;
+  color: var(--gold);
+}
+
+/* Cover Center: Joglo + Gold Tassels + Two Maroon Gunungan + Peony Bouquet */
+.cover-joglo-stage {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  margin: -4px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: coverBloomUp 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.joglo-wrapper {
+  position: relative;
+  width: clamp(255px, 76%, 345px);
+  z-index: 2;
+}
+
+.joglo-img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 18px rgba(74, 51, 42, 0.14));
+}
+
+/* Gold Cord & Two Tassels Hanging from Joglo Roof Eaves */
+.joglo-eave-tassels {
+  position: absolute;
+  top: 43%;
+  left: 11%;
+  width: 78%;
+  height: auto;
+  aspect-ratio: 360 / 110;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(74, 51, 42, 0.2));
+}
+
+.cover-joglo-base {
+  position: relative;
+  width: 100%;
+  margin-top: -34px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 4;
+}
+
+.gunungan-mini {
+  position: absolute;
+  bottom: 10px;
+  width: clamp(54px, 15%, 70px);
+  height: auto;
+  aspect-ratio: 240 / 360;
+  z-index: 3;
+  filter: drop-shadow(0 4px 10px rgba(94, 22, 36, 0.25));
+}
+
+.gunungan-mini.gunungan-left {
+  left: 11%;
+  transform: rotate(-10deg);
+}
+
+.gunungan-mini.gunungan-right {
+  right: 11%;
+  transform: rotate(10deg);
+}
+
+.cover-base-bouquet {
+  position: relative;
+  z-index: 4;
+  width: clamp(220px, 68%, 290px);
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(74, 51, 42, 0.14));
+}
+
+/* Cover Guest Box & Pill Button */
+.cover-guest-box {
+  position: relative;
+  z-index: 7;
+  background: rgba(250, 246, 236, 0.84);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(176, 141, 62, 0.42);
+  border-radius: 20px;
+  padding: 12px 22px 15px;
+  width: 100%;
+  max-width: 330px;
+  box-shadow: 0 8px 24px rgba(74, 51, 42, 0.08);
+  animation: coverFadeUp 1.1s ease 0.35s both;
+}
+
+.guest-salutation {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+}
+
+.guest-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.12rem, 4.4vw, 1.32rem);
+  font-weight: 700;
+  color: var(--maroon);
+  margin: 3px 0 10px;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.btn-open-cover {
+  position: relative;
+  overflow: hidden;
+  padding: 9px 30px;
+  font-size: 1rem;
+  animation: gentlePulseBtn 2.6s ease-in-out infinite;
+}
+
+.btn-open-shimmer {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 15%, rgba(255, 245, 214, 0.55) 50%, transparent 85%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: btnGoldSheen 3.6s ease-in-out infinite;
+}
+
+@keyframes btnGoldSheen {
+  0%, 60% { left: -120%; }
+  100% { left: 160%; }
+}
+
+.btn-open-cover.is-clicked {
+  animation: btnClickBurst 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+@keyframes btnClickBurst {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(212, 181, 106, 0.85); }
+  32% { transform: scale(0.94); box-shadow: 0 0 0 16px rgba(212, 181, 106, 0.4); }
+  100% { transform: scale(1.06); box-shadow: 0 0 0 32px rgba(212, 181, 106, 0); opacity: 0; }
+}
+
+/* ==========================================================================
+   CINEMATIC OPENING CHOREOGRAPHY ("BUKA KAYON & MASUK RUMAH JOGLO" — SLOW ROYAL PACING)
+   ========================================================================== */
+.cover-gate.is-opening {
+  pointer-events: none;
+  animation: openCoverGateDissolve 3.55s cubic-bezier(0.36, 0, 0.2, 1) forwards;
+}
+
+.cover-gate.is-opening .cover-guest-box {
+  animation: openGuestCardExit 1.15s cubic-bezier(0.36, 0, 0.2, 1) forwards !important;
+}
+
+.cover-gate.is-opening .cover-header {
+  animation: openHeaderFloatUp 1.75s cubic-bezier(0.3, 0, 0.2, 1) 0.18s forwards !important;
+}
+
+.cover-gate.is-opening .gunungan-mini.gunungan-left {
+  animation: openMiniKayonLeft 2.25s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards !important;
+}
+
+.cover-gate.is-opening .gunungan-mini.gunungan-right {
+  animation: openMiniKayonRight 2.25s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards !important;
+}
+
+.cover-gate.is-opening .cover-base-bouquet {
+  animation: openBouquetDrop 2.05s cubic-bezier(0.3, 0, 0.2, 1) 0.25s forwards !important;
+}
+
+.cover-gate.is-opening .cover-tree-left {
+  animation: openTreePartLeft 2.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards !important;
+}
+
+.cover-gate.is-opening .cover-tree-right {
+  animation: openTreePartRight 2.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards !important;
+}
+
+/* Slow regal walk right into the carved wooden Gebyok doorway of the Joglo */
+.cover-gate.is-opening .joglo-wrapper {
+  transform-origin: 50% 66%;
+  animation: openJogloPortalZoom 3.25s cubic-bezier(0.32, 0, 0.14, 1) 0.28s forwards !important;
+}
+
+.cover-gate.is-opening .kolibri-layer {
+  transition: transform 2.1s ease-in-out, opacity 1.9s ease;
+  transform: translateY(-105px) scale(1.14);
+  opacity: 0;
+}
+
+@keyframes openGuestCardExit {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(42px) scale(0.93); }
+}
+
+@keyframes openHeaderFloatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); }
+  100% { opacity: 0; transform: translateY(-58px) scale(1.08); filter: brightness(1.22); }
+}
+
+@keyframes openMiniKayonLeft {
+  0% { opacity: 1; transform: rotate(-10deg) translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: rotate(-40deg) translate3d(-120px, 20px, 0) scale(1.16); }
+}
+
+@keyframes openMiniKayonRight {
+  0% { opacity: 1; transform: rotate(10deg) translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: rotate(40deg) translate3d(120px, 20px, 0) scale(1.16); }
+}
+
+@keyframes openBouquetDrop {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(52px) scale(1.12); }
+}
+
+@keyframes openTreePartLeft {
+  0% { opacity: 1; transform: translateX(0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translateX(-125px) scale(1.2) rotate(-16deg); }
+}
+
+@keyframes openTreePartRight {
+  0% { opacity: 1; transform: scaleX(-1) translateX(0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scaleX(-1) translateX(-125px) scale(1.2) rotate(-16deg); }
+}
+
+@keyframes openJogloPortalZoom {
+  0% { transform: scale(1) translateY(0); filter: brightness(1); opacity: 1; }
+  60% { transform: scale(1.36) translateY(8px); filter: brightness(1.1); opacity: 1; }
+  100% { transform: scale(1.82) translateY(18px); filter: brightness(1.32); opacity: 0; }
+}
+
+@keyframes openCoverGateDissolve {
+  0%, 64% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) scale(1.04); visibility: hidden; }
+}
+
+/* Twin Royal Gunungan Kayon Curtain & Golden Portal & Falling Petals Overlay */
+.opening-transition-fx {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 105;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.opening-transition-fx.is-active {
+  visibility: visible;
+}
+
+.portal-light-bloom {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 54%,
+    rgba(255, 250, 235, 0.96) 0%,
+    rgba(245, 226, 180, 0.72) 34%,
+    rgba(250, 246, 236, 0) 76%
+  );
+  opacity: 0;
+}
+
+.opening-transition-fx.is-active .portal-light-bloom {
+  animation: portalSunbeamFlash 3.3s cubic-bezier(0.25, 0.8, 0.25, 1) 0.85s forwards;
+}
+
+@keyframes portalSunbeamFlash {
+  0% { opacity: 0; transform: scale(0.55); }
+  44% { opacity: 0.96; transform: scale(1.18); }
+  100% { opacity: 0; transform: scale(1.62); }
+}
+
+.kayon-curtain-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kayon-curtain {
+  position: absolute;
+  bottom: -6%;
+  width: 68%;
+  max-width: 310px;
+  height: auto;
+  aspect-ratio: 240 / 360;
+  opacity: 0;
+  filter: drop-shadow(0 12px 28px rgba(93, 22, 35, 0.35));
+}
+
+.kayon-curtain-left {
+  left: -8%;
+  transform-origin: left bottom;
+}
+
+.kayon-curtain-right {
+  right: -8%;
+  transform-origin: right bottom;
+}
+
+.opening-transition-fx.is-active .kayon-curtain-left {
+  animation: kayonCurtainSweepLeft 3.85s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+}
+
+.opening-transition-fx.is-active .kayon-curtain-right {
+  animation: kayonCurtainSweepRight 3.85s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+}
+
+@keyframes kayonCurtainSweepLeft {
+  0% { opacity: 0; transform: translateX(42px) rotate(10deg) scale(0.86); }
+  26% { opacity: 0.94; transform: translateX(14px) rotate(2deg) scale(1); }
+  38% { opacity: 0.94; transform: translateX(6px) rotate(0deg) scale(1.02); }
+  100% { opacity: 0; transform: translateX(-138%) rotate(-28deg) scale(1.1); }
+}
+
+@keyframes kayonCurtainSweepRight {
+  0% { opacity: 0; transform: translateX(-42px) rotate(-10deg) scale(0.86); }
+  26% { opacity: 0.94; transform: translateX(-14px) rotate(-2deg) scale(1); }
+  38% { opacity: 0.94; transform: translateX(-6px) rotate(0deg) scale(1.02); }
+  100% { opacity: 0; transform: translateX(138%) rotate(28deg) scale(1.1); }
+}
+
+/* Smooth 3D Depth Entrance on Main Invitation When Cover Opens */
+.invitation-main.is-revealing {
+  animation: mainContentPortalEnter 2.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mainContentPortalEnter {
+  0% { opacity: 0.25; transform: scale(0.93) translateY(24px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Floating Peony Petals & Gold Sparkles Shower */
+.opening-petals-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.opening-petal {
+  position: absolute;
+  top: -32px;
+  border-radius: 75% 15% 75% 25%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: petalFlutterFall var(--dur, 6.4s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--delay, 0s) forwards;
+}
+
+.opening-petal.magenta {
+  background: radial-gradient(circle at 30% 30%, #D95B82, #7E2233);
+  box-shadow: 0 2px 6px rgba(126, 34, 51, 0.22);
+}
+
+.opening-petal.rose {
+  background: radial-gradient(circle at 30% 30%, #F4B8CB, #C95B7E);
+}
+
+.opening-petal.ivory {
+  background: radial-gradient(circle at 30% 30%, #FFFDF9, #EAD9B5);
+  box-shadow: 0 2px 5px rgba(176, 141, 62, 0.2);
+}
+
+.opening-sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFF8DC 0%, #D4B56A 55%, rgba(176, 141, 62, 0) 100%);
+  box-shadow: 0 0 10px rgba(212, 181, 106, 0.9);
+  opacity: 0;
+  animation: sparkleFloatGlow var(--dur, 3.8s) ease-out var(--delay, 0.4s) forwards;
+}
+
+@keyframes petalFlutterFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0) rotate(0deg) rotateX(0deg);
+  }
+  12% {
+    opacity: 0.94;
+  }
+  55% {
+    opacity: 0.9;
+    transform: translate3d(var(--sway-mid, 28px), 48vh, 0) rotate(165deg) rotateX(140deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sway-end, -24px), 104vh, 0) rotate(340deg) rotateX(290deg);
+  }
+}
+
+@keyframes sparkleFloatGlow {
+  0% { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.3); }
+  35% { opacity: 1; transform: translate3d(var(--dx, 14px), -28px, 0) scale(1.25); }
+  100% { opacity: 0; transform: translate3d(calc(var(--dx, 14px) * 1.8), -96px, 0) scale(0.2); }
+}
+
+.floating-vinyl-btn.pop-in {
+  animation: vinylPopSpring 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes vinylPopSpring {
+  0% { opacity: 0; transform: scale(0.3) rotate(-90deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes gentlePulseBtn {
+  0%, 100% { box-shadow: 0 6px 18px rgba(126, 34, 51, 0.28), 0 0 0 0 rgba(126, 34, 51, 0.25); }
+  50% { box-shadow: 0 8px 22px rgba(126, 34, 51, 0.38), 0 0 0 7px rgba(126, 34, 51, 0); }
+}
+
+@keyframes coverDropIn {
+  0% { opacity: 0; transform: translateY(-24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes coverBloomUp {
+  0% { opacity: 0; transform: translateY(28px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes coverFadeUp {
+  0% { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   LIVING DECORATION GROW-IN SYSTEM (TRIGGERED ON SECTION SCROLL)
+   ========================================================================== */
+.observe-sec .anim-fade-up,
+.observe-sec .anim-tree-left,
+.observe-sec .anim-tree-right,
+.observe-sec .anim-bloom-up,
+.observe-sec .anim-drop-down,
+.observe-sec .anim-peek-left,
+.observe-sec .anim-peek-right {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.observe-sec .anim-fade-up {
+  transform: translateY(24px);
+  transition: opacity 1.35s ease, transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.observe-sec .anim-drop-down {
+  transform-origin: center top;
+  transform: translateY(-24px) scaleY(0.78);
+  transition: opacity 1.55s ease, transform 1.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.observe-sec .anim-bloom-up {
+  transform-origin: center bottom;
+  transform: translateY(34px) scale(0.72);
+  transition: opacity 1.8s ease, transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.observe-sec .anim-tree-left {
+  transform-origin: left bottom;
+  transform: translateX(-44px) scale(0.65) rotate(-10deg);
+  transition: opacity 2.05s ease, transform 2.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.observe-sec .anim-tree-right {
+  transform-origin: right bottom;
+  transform: scaleX(-1) translateX(-44px) scale(0.65) rotate(-10deg);
+  transition: opacity 2.05s ease, transform 2.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Non-mirrored right-side elements (like flourish wing SVG that is already drawn right-facing) */
+.observe-sec .flourish-wing.wing-right.anim-tree-right {
+  transform: translateX(30px) scaleX(0.7);
+}
+
+.observe-sec .anim-peek-left {
+  transform-origin: right bottom;
+  transform: translate(18px, 24px) rotate(14deg) scale(0.7);
+  transition: opacity 1.75s ease 0.5s, transform 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+}
+
+.observe-sec .anim-peek-right {
+  transform-origin: left bottom;
+  transform: translate(-18px, 24px) rotate(-14deg) scale(0.7);
+  transition: opacity 1.75s ease 0.5s, transform 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+}
+
+/* Visible State When Section Enters Viewport */
+.observe-sec.in-view .anim-fade-up,
+.observe-sec.in-view .anim-drop-down,
+.observe-sec.in-view .anim-bloom-up,
+.observe-sec.in-view .anim-peek-left,
+.observe-sec.in-view .anim-peek-right {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+}
+
+.observe-sec.in-view .anim-tree-left {
+  opacity: 1;
+  transform: translateX(0) scale(1) rotate(0deg);
+}
+
+.observe-sec.in-view .anim-tree-right {
+  opacity: 1;
+  transform: scaleX(-1) translateX(0) scale(1) rotate(0deg);
+}
+
+.observe-sec.in-view .flourish-wing.wing-right.anim-tree-right {
+  opacity: 1;
+  transform: translateX(0) scaleX(1);
+}
+
+.delay-1 { transition-delay: 0.3s !important; }
+.delay-2 { transition-delay: 0.6s !important; }
+
+/* ==========================================================================
+   2. HERO SECTION
+   ========================================================================== */
+.hero-section .sec-content {
+  padding-top: 16px;
+  padding-bottom: 52px;
+}
+
+.sec-tree {
+  position: absolute;
+  top: 130px;
+  width: 44%;
+  max-width: 195px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sec-tree-left {
+  left: -28px;
+}
+
+.sec-tree-right {
+  right: -28px;
+}
+
+.hero-script-title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.85rem, 11.5vw, 3.65rem);
+  color: var(--maroon);
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.hero-hashtag {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.6px;
+  margin-top: 2px;
+  margin-bottom: 24px;
+}
+
+/* Rounded Arch Couple Frame + Wayang Peeking + Flowers */
+.hero-arch-stage {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  margin: 0 auto 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-arch-frame {
+  position: relative;
+  z-index: 4;
+  width: 256px;
+  height: 356px;
+  padding: 8px;
+  border-radius: 140px 140px 18px 18px;
+  border: 2.2px solid var(--wood-brown);
+  background: linear-gradient(180deg, #FFFDF8 0%, #F4ECDC 100%);
+  box-shadow: 0 14px 32px rgba(74, 51, 42, 0.16), inset 0 0 0 1.5px rgba(176, 141, 62, 0.55);
+}
+
+.hero-arch-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 132px 132px 12px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(110, 74, 53, 0.35);
+}
+
+.hero-couple-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.8s ease;
+}
+
+.hero-arch-frame:hover .hero-couple-photo {
+  transform: scale(1.03);
+}
+
+.arch-side-stem {
+  position: absolute;
+  bottom: 48px;
+  width: 78px;
+  height: 215px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.arch-side-stem.stem-left {
+  left: 0;
+}
+
+.arch-side-stem.stem-right {
+  right: 0;
+}
+
+/* Wayang Peeking Behind Bottom Flowers */
+.wayang-peek {
+  position: absolute;
+  bottom: 18px;
+  width: 68px;
+  height: auto;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(74, 51, 42, 0.18));
+}
+
+.wayang-peek-left {
+  left: 6px;
+}
+
+.wayang-peek-right {
+  right: 6px;
+}
+
+.hero-arch-bouquet {
+  position: relative;
+  z-index: 6;
+  width: 300px;
+  margin-top: -62px;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(74, 51, 42, 0.15));
+}
+
+/* English Quote Block Below Hero */
+.hero-quote-block {
+  max-width: 365px;
+  padding: 6px 8px 0;
+}
+
+.quote-script-italic {
+  font-family: var(--font-script-alt);
+  font-size: clamp(1.62rem, 6.4vw, 1.95rem);
+  color: var(--maroon);
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.quote-body-en {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  color: var(--text-main);
+  line-height: 1.68;
+  margin-bottom: 12px;
+}
+
+.quote-signature-script {
+  font-family: var(--font-script);
+  font-size: 2.05rem;
+  color: var(--maroon);
+  line-height: 1.1;
+}
+
+/* ==========================================================================
+   3 & 5. MEMPELAI WANITA & PRIA (CUTOUT IN FRONT OF MAROON GUNUNGAN)
+   ========================================================================== */
+.bride-groom-section .sec-content {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.portrait-kayon-stage {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 375px;
+  margin: 0 auto 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+/* Large Maroon Gunungan Wayang Behind Cutout */
+.portrait-gunungan {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  margin-left: -118px;
+  width: 236px;
+  height: 344px;
+  z-index: 1;
+  filter: drop-shadow(0 10px 22px rgba(94, 22, 36, 0.24));
+}
+
+/* Tall Pink Flower Stems Rising on Left & Right */
+.portrait-tall-stem {
+  position: absolute;
+  bottom: 42px;
+  width: 92px;
+  height: 255px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.portrait-tall-stem.stem-left {
+  left: 4px;
+}
+
+.portrait-tall-stem.stem-right {
+  right: 4px;
+}
+
+/* Additional Watercolor Magenta Blossom Sprigs */
+.portrait-sprig {
+  position: absolute;
+  bottom: 66px;
+  width: 126px;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.portrait-sprig.sprig-left {
+  left: -8px;
+}
+
+.portrait-sprig.sprig-right {
+  right: -8px;
+}
+
+/* Frameless Cutout Photo of Bride & Groom */
+.cutout-figure-wrap {
+  position: relative;
+  z-index: 4;
+  width: 216px;
+  height: 315px;
+  margin-bottom: 34px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.cutout-photo {
+  max-height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 18px rgba(45, 16, 22, 0.28));
+}
+
+.bride-cutout-img {
+  height: 304px;
+}
+
+.groom-cutout-img {
+  height: 312px;
+}
+
+/* Blooming Peonies, White/Cream Roses & Yellow Lilies at Base */
+.portrait-bouquet {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  margin-left: -152px;
+  width: 304px;
+  height: auto;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(74, 51, 42, 0.16));
+}
+
+.person-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.person-name-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 9vw, 2.85rem);
+  color: var(--maroon);
+  line-height: 1.18;
+  margin-bottom: 6px;
+}
+
+.person-parents {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.btn-ig {
+  padding: 7px 20px;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   4. PEMISAH ("&" MARUN BESAR + GARIS FLOURISH EMAS)
+   ========================================================================== */
+.couple-ampersand-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 24px;
+  position: relative;
+  z-index: 5;
+}
+
+.big-maroon-amp {
+  font-family: var(--font-script);
+  font-size: 3.4rem;
+  color: var(--maroon);
+  line-height: 1;
+}
+
+.flourish-wing {
+  width: 108px;
+  height: 26px;
+  display: block;
+}
+
+/* ==========================================================================
+   6. OUR GALLERY (CAROUSEL + TASSEL HEADER + TWO GUNUNGAN)
+   ========================================================================== */
+.gallery-tassel-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: -2px;
+  margin-bottom: -14px;
+  position: relative;
+  z-index: 4;
+}
+
+.header-tassel-svg {
+  width: 310px;
+  height: 94px;
+}
+
+.gallery-section .sec-content {
+  padding-top: 14px;
+}
+
+.gallery-carousel-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  margin-top: 18px;
+  padding-top: 6px;
+}
+
+/* Flanking Maroon Gunungan Behind Main Photo Sides */
+.gallery-gunungan {
+  position: absolute;
+  top: 72px;
+  width: 92px;
+  height: 138px;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px rgba(94, 22, 36, 0.22));
+}
+
+.gallery-gunungan.gunungan-left {
+  left: -12px;
+  transform: rotate(-14deg);
+}
+
+.gallery-gunungan.gunungan-right {
+  right: -12px;
+  transform: rotate(14deg);
+}
+
+.gallery-base-flowers {
+  position: absolute;
+  top: 265px;
+  left: 50%;
+  margin-left: -150px;
+  width: 300px;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(74, 51, 42, 0.15));
+}
+
+/* Main Ornamental Photo Frame */
+.gallery-main-frame {
+  position: relative;
+  z-index: 3;
+  width: 274px;
+  height: 348px;
+  margin: 0 auto 44px;
+  padding: 9px;
+  background: #FFFDF8;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(74, 51, 42, 0.16), inset 0 0 0 3px var(--bg-ivory), inset 0 0 0 4.5px rgba(126, 34, 51, 0.45);
+}
+
+.gallery-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.gallery-active-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: opacity 0.32s ease, transform 0.45s ease;
+}
+
+.gallery-viewport:hover .gallery-active-img {
+  transform: scale(1.03);
+}
+
+.zoom-hint-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(42, 20, 25, 0.62);
+  color: #FAF6EC;
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(3px);
+}
+
+/* Left / Right Carousel Arrows */
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--maroon);
+  color: var(--bg-ivory);
+  border: 1.5px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  box-shadow: 0 4px 12px rgba(74, 51, 42, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-nav:hover {
+  background: var(--maroon-soft);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.carousel-nav.prev {
+  left: -18px;
+}
+
+.carousel-nav.next {
+  right: -18px;
+}
+
+/* 4 Thumbnails Row */
+.gallery-thumbs {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.thumb-btn {
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid rgba(176, 141, 62, 0.4);
+  background: #EFE7D6;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.thumb-btn.active,
+.thumb-btn:hover {
+  opacity: 1;
+  border-color: var(--maroon);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(126, 34, 51, 0.22);
+}
+
+/* ==========================================================================
+   7. OUR FOOTAGE (FILM-STRIP BORDER VIDEO PLAYER — CONDITIONAL)
+   ========================================================================== */
+.film-frame-card {
+  width: 100%;
+  max-width: 360px;
+  margin-top: 18px;
+  background: #2C181D;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(44, 24, 29, 0.24);
+}
+
+.film-perforations {
+  height: 18px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 8px,
+    #FAF6EC 8px,
+    #FAF6EC 18px,
+    transparent 18px,
+    transparent 26px
+  );
+  background-size: 26px 10px;
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.82;
+}
+
+.film-video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #140A0D;
+}
+
+.film-video-container video,
+.film-video-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ==========================================================================
+   8. LIVE STREAMING (ROUNDED MAROON BOX — CONDITIONAL)
+   ========================================================================== */
+.livestream-maroon-box {
+  position: relative;
+  width: 100%;
+  max-width: 356px;
+  margin-top: 18px;
+  background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+  border: 1.5px solid var(--gold);
+  border-radius: 26px;
+  padding: 20px 20px 58px;
+  color: var(--bg-ivory);
+  box-shadow: 0 14px 30px rgba(93, 22, 35, 0.28);
+}
+
+.livestream-photo-wrap {
+  width: 100%;
+  height: 220px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(212, 181, 106, 0.65);
+  margin-bottom: 14px;
+}
+
+.livestream-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.livestream-caption {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  color: rgba(250, 246, 236, 0.92);
+}
+
+.livestream-corner-flower {
+  position: absolute;
+  bottom: -24px;
+  right: -12px;
+  width: 185px;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   9. COUNTDOWN — "Time is Knocking at the door"
+   ========================================================================== */
+.countdown-section {
+  position: relative;
+}
+
+.countdown-candi-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/illustrations/misty-mountain-candi.jpg");
+  background-size: cover;
+  background-position: center 65%;
+  opacity: 0.52;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.countdown-heading {
+  font-size: clamp(2.05rem, 8.2vw, 2.55rem);
+  max-width: 330px;
+  margin-bottom: 14px;
+}
+
+/* Circular Gold & Magenta Peony Wreath + 2x2 Grid */
+.countdown-wreath-stage {
+  position: relative;
+  width: clamp(286px, 82vw, 336px);
+  aspect-ratio: 1 / 1;
+  margin: 4px auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wreath-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 16px rgba(74, 51, 42, 0.12));
+}
+
+.countdown-grid-2x2 {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 18px;
+  width: 58%;
+  padding: 10px;
+  background: radial-gradient(circle, rgba(250, 246, 236, 0.88) 45%, rgba(250, 246, 236, 0) 100%);
+  border-radius: 50%;
+}
+
+.cd-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cd-num {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 6.5vw, 2.05rem);
+  font-weight: 700;
+  color: var(--maroon);
+  line-height: 1.05;
+}
+
+.cd-label {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   10. SAVE THE DATE — "Love is Calling" BRIDGE
+   ========================================================================== */
+.bridge-section .sec-content {
+  padding-top: 26px;
+  padding-bottom: 12px;
+}
+
+.mega-mendung-wrap {
+  margin-bottom: 6px;
+}
+
+.mega-mendung-svg {
+  width: 158px;
+  height: 58px;
+  filter: drop-shadow(0 4px 8px rgba(126, 34, 51, 0.18));
+}
+
+.love-calling-title {
+  font-size: clamp(2.4rem, 9.6vw, 3rem);
+  margin-bottom: 2px;
+}
+
+.save-date-sub {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   11 & 12. AKAD NIKAH & RECEPTION — CARVED PINTU GEBYOK CARDS
+   ========================================================================== */
+.event-gebyok-section .sec-content {
+  padding-top: 24px;
+  padding-bottom: 42px;
+}
+
+.gebyok-card-stage {
+  position: relative;
+  width: 100%;
+  max-width: 386px;
+  margin: 0 auto;
+  padding-top: 18px;
+  padding-bottom: 28px;
+}
+
+/* Watercolor Trees Growing Above the Gebyok Door */
+.gebyok-top-tree {
+  position: absolute;
+  top: -8px;
+  width: 145px;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gebyok-top-tree.tree-left {
+  left: -14px;
+}
+
+.gebyok-top-tree.tree-right {
+  right: -14px;
+}
+
+/* Carved Wooden Gebyok Door Container */
+.gebyok-door-card {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  min-height: 560px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  filter: drop-shadow(0 14px 28px rgba(74, 51, 42, 0.2));
+}
+
+.gebyok-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Exact Measured Opening of Trimmed gebyok-frame.png: left/right ~16%, top ~25%, bottom ~6% */
+.gebyok-inner-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 30% 18.5% 11.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.event-title-script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 8.5vw, 2.65rem);
+  color: var(--maroon);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.event-date {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 0.3px;
+}
+
+.event-mini-orn {
+  width: 96px;
+  height: 16px;
+  margin: 6px auto;
+}
+
+.event-time {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--maroon);
+  margin-bottom: 10px;
+}
+
+.event-prayer-desc {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.56;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.event-venue-address {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: var(--text-main);
+  margin-bottom: 14px;
+}
+
+.event-venue-address strong {
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+.btn-maps {
+  padding: 8px 22px;
+  font-size: 0.9rem;
+}
+
+/* Wayang & Flowers Growing at Bottom Corners of Gebyok */
+.gebyok-wayang {
+  position: absolute;
+  bottom: 16px;
+  width: 68px;
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(74, 51, 42, 0.2));
+}
+
+.gebyok-wayang.wayang-left {
+  left: 2px;
+}
+
+.gebyok-wayang.wayang-right {
+  right: 2px;
+}
+
+.gebyok-bottom-flowers {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  margin-left: -145px;
+  width: 290px;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(74, 51, 42, 0.16));
+}
+
+/* ==========================================================================
+   13. WEDDING GIFT (THIN GOLD BORDER + TOP TASSELS + DANA ACCOUNTS)
+   ========================================================================== */
+.gift-gold-card {
+  position: relative;
+  width: 100%;
+  max-width: 376px;
+  background: rgba(255, 253, 248, 0.88);
+  border: 1.4px solid var(--gold);
+  border-radius: 22px;
+  padding: 48px 22px 66px;
+  box-shadow: 0 12px 30px rgba(74, 51, 42, 0.09), inset 0 0 0 4px var(--bg-ivory), inset 0 0 0 5px rgba(176, 141, 62, 0.35);
+}
+
+.gift-corner-tassel {
+  position: absolute;
+  top: -3px;
+  width: 92px;
+  height: 106px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.gift-corner-tassel.corner-left {
+  left: -4px;
+}
+
+.gift-corner-tassel.corner-right {
+  right: -4px;
+  transform: scaleX(-1);
+}
+
+.observe-sec.in-view .gift-corner-tassel.corner-right.anim-drop-down {
+  transform: scaleX(-1) translateY(0) scaleY(1);
+}
+
+.gift-title {
+  margin-bottom: 10px;
+}
+
+.gift-desc-en {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.bank-account-item {
+  background: var(--bg-ivory);
+  border: 1px solid rgba(176, 141, 62, 0.38);
+  border-radius: 14px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.dana-logo-svg {
+  width: 104px;
+  height: 30px;
+  margin-bottom: 4px;
+}
+
+.acc-line {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.acc-line strong {
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+.acc-number-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.acc-num-text {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  color: var(--text-main);
+}
+
+.acc-num-text strong {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  letter-spacing: 0.6px;
+  color: var(--text-main);
+}
+
+.btn-copy-acc {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--maroon);
+  color: var(--bg-ivory);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-copy-acc:hover {
+  background: var(--maroon-soft);
+  transform: translateY(-1px);
+}
+
+.btn-copy-acc.copied {
+  background: #3B6E4C;
+  border-color: #8FC19E;
+}
+
+.gift-divider-line {
+  width: 68%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(176, 141, 62, 0.55), transparent);
+  margin: 14px auto;
+}
+
+.gift-bottom-flowers {
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  margin-left: -135px;
+  width: 270px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(74, 51, 42, 0.14));
+}
+
+/* ==========================================================================
+   14. WEDDING WISH (KAWUNG HEADER + FORM + VERIFIED COMMENTS)
+   ========================================================================== */
+.wish-section .sec-content {
+  padding-top: 42px;
+}
+
+.wish-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.kawung-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.wish-form {
+  width: 100%;
+  max-width: 376px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.wish-input,
+.wish-textarea {
+  width: 100%;
+  background: #FFFDF9;
+  border: 1.2px solid rgba(176, 141, 62, 0.55);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wish-input::placeholder,
+.wish-textarea::placeholder {
+  color: #9C8577;
+}
+
+.wish-input:focus,
+.wish-textarea:focus {
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 3px rgba(126, 34, 51, 0.1);
+}
+
+.wish-textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+/* Full-width Gold/Khaki "Send" Button */
+.btn-send-khaki {
+  width: 100%;
+  background: linear-gradient(180deg, #C4A55F 0%, var(--gold) 100%);
+  color: #FFFDF8;
+  border: 1px solid #96752B;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(176, 141, 62, 0.28);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.btn-send-khaki:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.wish-list {
+  width: 100%;
+  max-width: 376px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.wish-card {
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(176, 141, 62, 0.35);
+  border-left: 3.5px solid var(--maroon);
+  border-radius: 12px;
+  padding: 12px 15px;
+  box-shadow: 0 4px 12px rgba(74, 51, 42, 0.05);
+  animation: wishPopIn 0.4s ease both;
+}
+
+@keyframes wishPopIn {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.wish-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.wish-author {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--maroon);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #FFFDF8;
+  font-size: 9px;
+  line-height: 1;
+}
+
+.wish-timestamp {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.wish-body {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+.wish-more-wrap {
+  margin-top: 18px;
+}
+
+/* ==========================================================================
+   15. AYAT PENUTUP (QS. AR-RUM: 21 + RUMAH JOGLO WATERCOLOR)
+   ========================================================================== */
+.quran-tree-left {
+  top: auto;
+  bottom: 40px;
+  left: -26px;
+}
+
+.quran-tree-right {
+  top: auto;
+  bottom: 40px;
+  right: -26px;
+}
+
+.quran-verse-box {
+  max-width: 358px;
+  margin: 14px auto 24px;
+}
+
+.quran-translation {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.06rem;
+  line-height: 1.72;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.quran-surah {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--maroon);
+  letter-spacing: 0.6px;
+}
+
+.quran-joglo-stage {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.quran-base-bouquet {
+  position: relative;
+  z-index: 4;
+  width: 276px;
+  margin-top: -30px;
+  filter: drop-shadow(0 6px 12px rgba(74, 51, 42, 0.14));
+}
+
+/* ==========================================================================
+   16. THANK YOU (LARGE MAROON ARCH + MEGA MENDUNG + WAYANG + R&R MONOGRAM)
+   ========================================================================== */
+.thankyou-section .sec-content {
+  padding-top: 24px;
+  padding-bottom: 44px;
+}
+
+.thankyou-arch-stage {
+  position: relative;
+  width: 100%;
+  max-width: 356px;
+  padding-top: 28px;
+  padding-bottom: 30px;
+  margin-bottom: 18px;
+}
+
+.thankyou-crown {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: -82px;
+  z-index: 5;
+}
+
+.thankyou-crown .mega-mendung-svg {
+  width: 164px;
+  height: 60px;
+}
+
+/* Large Rounded Maroon Arch Outline Frame */
+.thankyou-maroon-arch {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.94) 0%, rgba(246, 239, 224, 0.94) 100%);
+  border: 3.5px solid var(--maroon);
+  border-radius: 180px 180px 22px 22px;
+  padding: 66px 26px 76px;
+  box-shadow: 0 14px 32px rgba(126, 34, 51, 0.14), inset 0 0 0 4px var(--bg-ivory), inset 0 0 0 5.5px var(--gold);
+}
+
+.thankyou-title {
+  margin-bottom: 12px;
+}
+
+.thankyou-text-en {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: var(--text-main);
+}
+
+.ty-wayang {
+  position: absolute;
+  bottom: 16px;
+  width: 66px;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(74, 51, 42, 0.18));
+}
+
+.ty-wayang.wayang-left {
+  left: -2px;
+}
+
+.ty-wayang.wayang-right {
+  right: -2px;
+}
+
+.ty-arch-flowers {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  margin-left: -140px;
+  width: 280px;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(74, 51, 42, 0.15));
+}
+
+.ty-monogram {
+  width: 102px;
+  height: 88px;
+}
+
+/* ==========================================================================
+   17. FOTO PENUTUP FULL-SCREEN + MONOGRAM + KOLIBRI + GUNUNGAN + CREDIT
+   ========================================================================== */
+.closing-fullscreen-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
+  max-height: 920px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.closing-bg-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  z-index: 1;
+}
+
+.closing-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 12, 16, 0.62) 0%,
+    rgba(28, 12, 16, 0.12) 28%,
+    rgba(28, 12, 16, 0.16) 58%,
+    rgba(38, 13, 20, 0.88) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.closing-top-monogram {
+  position: relative;
+  z-index: 5;
+  padding-top: 28px;
+}
+
+.closing-monogram {
+  width: 96px;
+  height: 84px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
+}
+
+.closing-bottom-ornaments {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 18px;
+}
+
+.closing-kayon-flowers {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.closing-gunungan {
+  position: absolute;
+  bottom: 12px;
+  width: 72px;
+  height: 108px;
+  z-index: 3;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+.closing-gunungan.gunungan-left {
+  left: 10%;
+  transform: rotate(-10deg);
+}
+
+.closing-gunungan.gunungan-right {
+  right: 10%;
+  transform: rotate(10deg);
+}
+
+.closing-bouquet {
+  position: relative;
+  z-index: 4;
+  width: 286px;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.36));
+}
+
+.invitation-footer-credit {
+  text-align: center;
+  color: var(--bg-ivory);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.7px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  padding: 4px 16px;
+}
+
+.heart-emot {
+  display: inline-block;
+  color: #E2556E;
+  animation: heartBeat 1.8s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.18); }
+  50% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   FLOATING SPINNING VINYL MUSIC PLAYER
+   ========================================================================== */
+.floating-vinyl-btn {
+  position: fixed;
+  bottom: 22px;
+  right: max(14px, calc(50vw - 224px));
+  z-index: 90;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: #1E1014;
+  padding: 3px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vinyl-disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    #241317 0px,
+    #241317 2px,
+    #3B1E25 3px,
+    #1B0D10 4px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: vinylSpin 5.5s linear infinite;
+}
+
+.floating-vinyl-btn.is-paused .vinyl-disc {
+  animation-play-state: paused;
+  opacity: 0.72;
+}
+
+@keyframes vinylSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.vinyl-center-label {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--maroon);
+  border: 1.5px solid var(--gold);
+  color: var(--bg-ivory);
+  font-family: var(--font-serif);
+  font-size: 6.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-note-badge {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--maroon);
+  border: 1px solid var(--gold);
+  color: var(--bg-ivory);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   GALLERY FULL-SCREEN LIGHTBOX & TOAST
+   ========================================================================== */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 9, 12, 0.92);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-modal[hidden] {
+  display: none !important;
+}
+
+.lightbox-img-wrap {
+  max-width: 440px;
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-img-wrap img {
+  max-width: 100%;
+  max-height: 76vh;
+  border-radius: 12px;
+  border: 2px solid var(--gold);
+  object-fit: contain;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.lightbox-counter {
+  margin-top: 10px;
+  color: var(--bg-ivory);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 1.5px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--maroon);
+  color: var(--bg-ivory);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: rgba(126, 34, 51, 0.85);
+  color: var(--bg-ivory);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.lightbox-nav.prev { left: max(12px, calc(50vw - 228px)); }
+.lightbox-nav.next { right: max(12px, calc(50vw - 228px)); }
+
+.copy-toast {
+  position: fixed;
+  bottom: 82px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--maroon-dark);
+  color: var(--bg-ivory);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 150;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.copy-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   SMALL PHONES (< 375PX) & LOW-END / REDUCED-MOTION FALLBACK
+   ========================================================================== */
+@media (max-width: 374px) {
+  .hero-arch-frame {
+    width: 226px;
+    height: 316px;
+  }
+  .gebyok-inner-content {
+    padding: 31% 17% 12%;
+  }
+  .gallery-main-frame {
+    width: 244px;
+    height: 314px;
+  }
+}
+
+/* Fallback simple fade-up for low-power devices or reduced-motion preference */
+body.low-power .kolibri-layer,
+body.low-power .soft-cloud {
+  display: none;
+}
+
+body.low-power .svg-tassel,
+body.low-power .btn-open-cover,
+body.low-power .cover-tree-left,
+body.low-power .cover-tree-right {
+  animation: none !important;
+}
+
+body.low-power .observe-sec .anim-tree-left,
+body.low-power .observe-sec .anim-drop-down,
+body.low-power .observe-sec .anim-bloom-up,
+body.low-power .observe-sec .anim-peek-left,
+body.low-power .observe-sec .anim-peek-right {
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+body.low-power .observe-sec .anim-tree-right {
+  transform: scaleX(-1) translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+body.low-power .observe-sec.in-view .anim-tree-right {
+  transform: scaleX(-1) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.25s !important;
+  }
+}
